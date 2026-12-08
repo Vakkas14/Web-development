@@ -1,0 +1,30 @@
+Operators in JavaScript
+    Operators are symbols that perform operations on values (operands). For example, in $2 + 3$, the $+$ is the operator, and $2$ and $3$ are the operands.
+
+We categorize operators based on their operations:
+1. Arithmetic Operators
+Used for standard mathematical operations:
+    + (Addition), - (Subtraction), * (Multiplication), / (Division).
+    % (Modulus): Returns the remainder of a division.
+    (Exponentiation): Raises a base to a power ($x^y$).
+    ++ (Increment) and -- (Decrement): Increases or decreases a number by 1.
+
+2. Assignment Operators
+Used to assign values to variables.
+    =: Basic assignment.
+    +=, -=, *=, /=: Compound assignments. 
+    For example, x += 5 is identical to x = x + 5.
+
+3. Comparison Operators
+Compare two values and return a boolean (true or false).
+    == (Loose Equality): Compares values only, converting types if necessary (coercion).
+    === (Strict Equality): Compares both value and data type. Always use this!
+    != (Loose Inequality) and !== (Strict Inequality).
+    >, <, >=, <=: Standard mathematical inequalities.
+
+4. Logical Operators
+Used to combine multiple boolean expressions or determine logic.
+    && (Logical AND): Returns true if both operands are true.
+    || (Logical OR): Returns true if at least one operand is true.
+    ! (Logical NOT): Inverts a boolean value (!true becomes false).
+
