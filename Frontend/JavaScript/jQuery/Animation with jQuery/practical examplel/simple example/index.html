@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jQuery Events and Dynamic Fruit List</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+    }
+
+    .app {
+      width: min(500px, 90%);
+      padding: 25px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #1e293b;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px;
+      margin: 12px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+    }
+
+    button {
+      padding: 10px 14px;
+      margin: 4px 0;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #2563eb;
+    }
+
+    #addItem {
+      background: #16a34a;
+    }
+
+    #fruitList {
+      padding: 0;
+      list-style: none;
+    }
+
+    #fruitList li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      cursor: pointer;
+      background: #ffffff;
+      transition: 0.2s;
+    }
+
+    #fruitList li:hover {
+      transform: translateX(4px);
+      background: #f8fafc;
+    }
+
+    /* Added using jQuery toggleClass() */
+    #fruitList li.selected {
+      color: #166534;
+      border-color: #22c55e;
+      background: #dcfce7;
+      text-decoration: line-through;
+    }
+
+    .deleteButton {
+      padding: 7px 10px;
+      color: white;
+      background: #dc2626;
+    }
+
+    #message {
+      min-height: 20px;
+      color: #15803d;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <h1>Fruit Task List</h1>
+
+    <button id="btn">Show Welcome Message</button>
+
+    <input
+      type="text"
+      id="nameInput"
+      placeholder="Type your name to check console"
+    />
+
+    <h2>Fruits</h2>
+
+    <ul id="fruitList">
+      <li>
+        <span>Apple</span>
+        <button class="deleteButton">Delete</button>
+      </li>
+
+      <li>
+        <span>Banana</span>
+        <button class="deleteButton">Delete</button>
+      </li>
+
+      <li>
+        <span>Cherry</span>
+        <button class="deleteButton">Delete</button>
+      </li>
+    </ul>
+
+    <button id="addItem">Add Mango</button>
+    <p id="message"></p>
+  </main>
+</body>
+</html>

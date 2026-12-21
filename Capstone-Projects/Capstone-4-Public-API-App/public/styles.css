@@ -1,0 +1,16 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #1e293b, #334155); color: #0f172a; padding: 1.5rem; }
+.container { width: min(680px, 100%); }
+.card { background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+h1 { font-size: 1.85rem; margin-bottom: 0.3rem; }
+.subtitle { color: #64748b; margin-bottom: 1.5rem; }
+.controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+select, input, button { padding: 0.65rem 0.9rem; border-radius: 8px; font: inherit; }
+select, input { border: 1px solid #cbd5e1; flex: 1; min-width: 150px; }
+button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+.joke-box { background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 8px; padding: 1.25rem; }
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; background: #dbeafe; color: #1d4ed8; padding: 0.2rem 0.55rem; border-radius: 999px; margin-bottom: 0.75rem; }
+.joke-line { font-size: 1.15rem; margin-bottom: 0.6rem; }
+.punchline { font-size: 1.15rem; font-weight: 700; color: #1d4ed8; }
+.alert { background: #fee2e2; color: #991b1b; padding: 0.9rem 1rem; border-radius: 8px; }

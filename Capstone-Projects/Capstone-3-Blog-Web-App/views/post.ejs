@@ -1,0 +1,16 @@
+<%- include("partials/header.ejs") %>
+
+<article class="card single-post">
+  <p class="meta"><%= post.author %> &bull; <%= post.createdAt %></p>
+  <h1><%= post.title %></h1>
+  <p class="body-text"><%= post.content %></p>
+  <div class="actions">
+    <a class="btn-outline" href="/posts/<%= post.id %>/edit">Edit Post</a>
+    <form action="/posts/<%= post.id %>/delete" method="POST" class="inline-form">
+      <button class="btn-danger" type="submit">Delete Post</button>
+    </form>
+    <a class="btn-outline" href="/">&larr; Back to Home</a>
+  </div>
+</article>
+
+<%- include("partials/footer.ejs") %>

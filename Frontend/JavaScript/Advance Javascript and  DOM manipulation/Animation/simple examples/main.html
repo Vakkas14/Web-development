@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Dashboard Animation</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 40px;
+    }
+
+    .dashboard {
+      max-width: 650px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      margin-top: 12px;
+      border: 1px solid #dbe2ea;
+      border-radius: 10px;
+      background: #ffffff;
+
+      /* Smooth animation when styles change */
+      transition: background-color 0.4s ease,
+                  border-color 0.4s ease,
+                  transform 0.3s ease,
+                  opacity 0.4s ease;
+    }
+
+    .task:hover {
+      transform: translateY(-3px);
+    }
+
+    .task.completed {
+      background-color: #e8f8ee;
+      border-color: #22a559;
+      opacity: 0.8;
+    }
+
+    .task.completed .task-name {
+      color: #198744;
+      text-decoration: line-through;
+    }
+
+    button {
+      padding: 9px 14px;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      background: #2563eb;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+      transform: scale(1.05);
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 20px;
+      padding: 12px;
+      color: #166534;
+      border-radius: 8px;
+      background: #dcfce7;
+
+      /* Initial state before animation */
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .success-message.show {
+      display: block;
+      animation: slideIn 0.4s ease forwards;
+    }
+
+    /* Keyframe animation */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="dashboard">
+    <h1>Today's Project Tasks</h1>
+
+    <div class="task">
+      <span class="task-name">Review client feedback</span>
+      <button class="complete-btn">Complete</button>
+    </div>
+
+    <div class="task">
+      <span class="task-name">Fix checkout page bug</span>
+      <button class="complete-btn">Complete</button>
+    </div>
+
+    <div class="task">
+      <span class="task-name">Deploy latest update</span>
+      <button class="complete-btn">Complete</button>
+    </div>
+
+    <p id="successMessage" class="success-message">
+      Great work! Task completed successfully.
+    </p>
+  </main>
+
+  <script>
+    const completeButtons = document.querySelectorAll(".complete-btn");
+    const successMessage = document.getElementById("successMessage");
+
+    completeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const task = button.parentElement;
+
+        // Adding this class starts the CSS transition animation
+        task.classList.add("completed");
+
+        button.textContent = "Completed ✓";
+        button.disabled = true;
+
+        // Show animated success message
+        successMessage.classList.remove("show");
+
+        // Small timeout lets the animation restart on every click
+        setTimeout(() => {
+          successMessage.classList.add("show");
+        }, 10);
+      });
+    });
+  </script>
+</body>
+</html>

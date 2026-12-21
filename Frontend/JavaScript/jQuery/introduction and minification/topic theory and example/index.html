@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Playground</title>
+    <!-- CSS goes in the head, as usual -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Welcome to the Bootcamp!</h1>
+    <button class="action-btn">Click Me 1</button>
+    <button class="action-btn">Click Me 2</button>
+    <button class="action-btn">Click Me 3</button>
+
+    <!-- 
+      STEP 1: The jQuery CDN (The Power Tools)
+      We paste this right before the closing body tag. 
+      Notice the file name is 'jquery-3.7.1.min.js' (Minified!)
+    -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- 
+      STEP 2: Your Custom Script 
+      This MUST come AFTER jQuery. The browser reads top-to-bottom. 
+      If you put this first, it won't know what the '$' symbol is yet!
+    -->
+    <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+How Minification Works (The Secret Text Message)
+    When you go to grab the jQuery script, you'll see a version called    "jquery.min.js". That ".min" stands for minified.
+
+When we write code, we use spaces, tabs, line breaks, long descriptive variable names, and lots of comments so that humans can read it. But computers? Computers don't care about whitespace or readable names. 
+To a browser, spaces are just wasted bytes of data making the file heavier and slower to download.
+
+Minification is like writing an SMS in the 1990s when every character cost you money.
+The minifier program strips out every single space, deletes all the comments, and renames variables like "userRegistrationCount" to simply c.
+    I. Before Minification (Human-friendly): let buttonColor = "red"; // Sets color (38 bytes)
+    II. After Minification (Machine-friendly): let c="red"; (12 bytes)

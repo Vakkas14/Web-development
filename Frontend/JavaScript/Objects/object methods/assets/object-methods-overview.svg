@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 440" width="840" height="440" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="840" height="440" fill="#0f172a" rx="12"/>
+  <text x="420" y="38" fill="#f8fafc" font-size="20" font-weight="bold" text-anchor="middle">JavaScript Built-in Object Methods</text>
+
+  <!-- Inspection Box -->
+  <rect x="35" y="65" width="370" height="165" fill="#1e293b" stroke="#38bdf8" stroke-width="2" rx="10"/>
+  <text x="55" y="95" fill="#38bdf8" font-size="15" font-weight="bold">1. Inspection &amp; Ownership</text>
+  <text x="55" y="125" fill="#e2e8f0" font-size="13">Object.keys(obj)    → ["name", "age"]</text>
+  <text x="55" y="150" fill="#e2e8f0" font-size="13">Object.values(obj)  → ["Amit", 21]</text>
+  <text x="55" y="175" fill="#e2e8f0" font-size="13">Object.entries(obj) → [["name","Amit"], ...]</text>
+  <text x="55" y="205" fill="#86efac" font-size="13">Object.hasOwn(obj, "name") → true / false</text>
+
+  <!-- Copying Box -->
+  <rect x="435" y="65" width="370" height="165" fill="#1e293b" stroke="#fbbf24" stroke-width="2" rx="10"/>
+  <text x="455" y="95" fill="#fbbf24" font-size="15" font-weight="bold">2. Merging &amp; Shallow Copy</text>
+  <text x="455" y="130" fill="#e2e8f0" font-size="13">Object.assign(target, source1, source2)</text>
+  <text x="455" y="160" fill="#94a3b8" font-size="12">• Copies own enumerable properties</text>
+  <text x="455" y="182" fill="#94a3b8" font-size="12">• Mutates &amp; returns target (use {} for new copy)</text>
+  <text x="455" y="204" fill="#94a3b8" font-size="12">• Shallow copy: nested objects share references</text>
+
+  <!-- Protection Comparison Box -->
+  <rect x="35" y="255" width="770" height="155" fill="#1e293b" stroke="#c084fc" stroke-width="2" rx="10"/>
+  <text x="55" y="285" fill="#c084fc" font-size="15" font-weight="bold">3. Object Protection: Object.freeze() vs Object.seal()</text>
+
+  <text x="55" y="318" fill="#38bdf8" font-size="13" font-weight="bold">Object.freeze(obj)</text>
+  <text x="55" y="342" fill="#f87171" font-size="13">✗ Add new properties</text>
+  <text x="55" y="364" fill="#f87171" font-size="13">✗ Delete properties</text>
+  <text x="55" y="386" fill="#f87171" font-size="13">✗ Update existing properties</text>
+
+  <line x1="420" y1="300" x2="420" y2="395" stroke="#475569" stroke-width="1.5"/>
+
+  <text x="450" y="318" fill="#34d399" font-size="13" font-weight="bold">Object.seal(obj)</text>
+  <text x="450" y="342" fill="#f87171" font-size="13">✗ Add new properties</text>
+  <text x="450" y="364" fill="#f87171" font-size="13">✗ Delete properties</text>
+  <text x="450" y="386" fill="#86efac" font-size="13">✓ Update existing writable properties</text>
+</svg>

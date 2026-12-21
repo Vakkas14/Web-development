@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Simon Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-container">
+    <h1 id="level-title">Press Any Key or Click Start</h1>
+    <button id="start-btn" type="button">Start Game</button>
+    <div class="board">
+      <button id="green" class="pad green" type="button" aria-label="Green pad"></button>
+      <button id="red" class="pad red" type="button" aria-label="Red pad"></button>
+      <button id="yellow" class="pad yellow" type="button" aria-label="Yellow pad"></button>
+      <button id="blue" class="pad blue" type="button" aria-label="Blue pad"></button>
+    </div>
+    <p class="hint">Best Level: <span id="best-level">0</span></p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

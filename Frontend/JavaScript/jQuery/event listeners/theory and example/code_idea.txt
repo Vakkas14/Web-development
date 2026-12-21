@@ -1,0 +1,6 @@
+Key ideas:
+    ---> event.stopPropagation() stops a child click from triggering its parent’s click event.
+    ---> .off() removes an event listener.
+    ---> .one() runs only once, then automatically removes itself.
+    ---> Namespaces such as click.analytics and click.ui let you remove one listener without removing all click listeners.
+    ---> event.data accesses custom data passed into .on().

@@ -1,0 +1,41 @@
+Theory: Control Statements and Logic
+
+1. Conditional Statements (if, else if, else)
+    if: The starting point. 
+        It checks a condition. 
+        If the condition is true, the code block inside it runs. 
+        If it's false, the code block is skipped entirely.
+    else if: 
+        Allows you to check an alternative condition if the first if was false. You can chain as many of these as you need.
+    else: 
+        The final fallback. 
+        It catches everything else if absolutely none of the previous conditions were true.
+
+2. Comparators and Equality (The Decision Makers)
+    To make a decision, we need to compare things. (We touched on these briefly before, but they are the engine of control statements).
+
+    Relational Comparators: (>, <, >=, <=.)
+    Equality:
+        === (Strict Equality): Checks if the value AND the data type are identical. Always use this.
+        
+        !== (Strict Inequality): Checks if they are NOT strictly equal.
+        
+        Avoid == (Loose Equality): because it attempts to convert types behind the scenes, leading to unpredictable bugs.
+
+3. Combining Comparators (Logical Operators)
+    Often, a decision requires multiple factors. We combine comparisons using logic:
+        AND (&&): The strict parent. Every condition must be true for the whole thing to be true.
+
+        OR (||): The relaxed parent. Only one condition needs to be true for the whole thing to be true.
+
+        NOT (!): The rebel. It flips a boolean from true to false, or false to true.
+
+4. The "Truthy" and "Falsy" Gotcha
+    In JavaScript, conditions don't have to be strict booleans 
+    (true or false). 
+    JavaScript will attempt to coerce any value into a boolean when you put it inside an if() statement.
+
+        i.Falsy values: There are exactly six falsy values in JavaScript. If you put any of these in an if statement, they evaluate to false: 0, "" (empty string), null, undefined, NaN, and false.
+
+        ii.Truthy values: Literally everything else. (e.g., "hello", 42, [] empty array, {} empty object).
+

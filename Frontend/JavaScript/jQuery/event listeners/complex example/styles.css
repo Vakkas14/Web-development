@@ -1,0 +1,61 @@
+body {
+    min-height: 100vh;
+    display: grid;
+    margin: 0;
+    place-items: center;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+.product-card {
+    width: min(400px, 90%);
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.price {
+    font-size: 26px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.quantity-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+#quantity {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+button {
+    padding: 10px 16px;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #2563eb;
+}
+
+#decreaseButton {
+    background: #dc2626;
+}
+
+#addCartButton {
+    width: 100%;
+    background: #16a34a;
+}
+
+#message {
+    min-height: 24px;
+    font-weight: bold;
+    color: #15803d;
+}

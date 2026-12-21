@@ -1,0 +1,17 @@
+1. Introduction to Functions
+
+Definition
+A function is a reusable block of code designed to perform a specific task. It executes when it is called or invoked.
+Functions help divide a large program into smaller, manageable parts, making code reusable, organized, and easier to maintain.
+
+Syntax: 
+function functionName(parameters) {
+    // Statements to execute
+}
+
+Working
+1.	Function Definition: Create a function and write the code inside it.
+2.	Function Name: Give the function a name to identify it.
+3.	Parameters: Accept input values when required.
+4.	Function Body: Contains the statements that perform the task.
+5.	Function Call: Invoke the function to execute its code.

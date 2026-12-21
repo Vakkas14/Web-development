@@ -1,0 +1,14 @@
+How to Incorporate jQuery (The Pizza Delivery - CDN)
+    Since jQuery is just a giant JavaScript file written by other developers, you have to link that file to your HTML before you can use the magical $ symbol.
+
+There are two ways to do this:
+    1. Download it: Save the physical file to your project folder.
+    2. Use a CDN (Content Delivery Network): This is the industry standard.
+
+What is a CDN? Imagine you run a world-famous pizza shop in New York. If someone in London wants your pizza, it's going to take a long time to deliver it from New York (slow website loading times). 
+A CDN is like opening franchise pizza shops on every corner of the globe. 
+When a user in London visits your site, the CDN serves them the jQuery file from a server right down the street in London. It's lightning fast.
+
+To add it, you simply go to the official jQuery CDN website, copy the <script> tag, and paste it into your HTML file. 
+Crucial Rule: The jQuery script tag must go above your own custom index.js script tag. 
+If your code tries to use the jQuery $ before the browser has loaded the jQuery library, your code will crash!

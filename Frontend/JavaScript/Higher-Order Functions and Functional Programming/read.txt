@@ -1,0 +1,14 @@
+JavaScript Higher-Order Functions and Functional Programming
+============================================================
+
+Functional Programming (FP) is a programming paradigm in which programs are built by composing pure, reusable functions to transform data without mutating existing state or causing unnecessary side effects.
+
+Core Concepts Covered:
+1. Higher-Order Functions (HOFs): Functions that accept other functions as arguments or return functions.
+2. Callbacks (Synchronous & Asynchronous): Functions passed as arguments to be executed by another function.
+3. Closures & Function Factories: Functions returning customized functions that remember outer parameters.
+4. Pure vs. Impure Functions & Side Effects: Predictable, side-effect-free calculations vs. external state interactions.
+5. Function Composition: Combining small functions so the output of one becomes the input of the next.
+6. Declarative vs. Imperative Programming: Describing *what* result is desired vs. *how* to loop step-by-step.
+7. Array Method Chaining (`filter()`, `map()`, `reduce()`): Declarative data-processing pipelines.
+8. Immutability: Preserving original arrays and objects via spread syntax, `map`, `filter`, and `structuredClone`.

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /* ==========================================
+           SECTION 1: THE CSS SETUP
+           ========================================== */
+        
+        /* The Base Element */
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            margin-top: 20px;
+            
+            /* THE TRANSITION RULE */
+            /* We tell CSS: if transform or background-color ever changes, 
+               animate it over 0.5 seconds using a natural 'ease' speed */
+            transition: transform 0.5s ease, background-color 0.5s ease;
+        }
+
+        /* 
+           State B (For our Transition)
+           When JS adds this class, the box will smoothly slide right and turn green.
+        */
+        .moved-state {
+            transform: translateX(200px); /* Moves it 200px to the right */
+            background-color: #2ecc71;    /* Changes color to green */
+        }
+
+        /* 
+           Keyframe Animation (For our complex sequence)
+           When JS adds this class, it triggers the 'wobble' animation.
+        */
+        .animated-state {
+            /* Run the 'wobble' timeline, take 1 second, and run infinitely */
+            animation: wobble 1s linear infinite; 
+        }
+
+        /* Defining the timeline for 'wobble' */
+        @keyframes wobble {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(15deg) scale(1.2); background-color: #e74c3c; } /* Grow & turn red */
+            50% { transform: rotate(0deg) scale(1.4); }
+            75% { transform: rotate(-15deg) scale(1.2); background-color: #f1c40f; } /* Shrink & turn yellow */
+            100% { transform: rotate(0deg) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="transition-btn">Toggle Transition (A to B)</button>
+    <button id="animation-btn">Toggle Keyframe Animation</button>
+    
+    <div id="my-box" class="box"></div>
+
+    <script>
+        // ==========================================
+        // SECTION 2: THE JAVASCRIPT LOGIC
+        // ==========================================
+        
+        // 1. Select our elements from the DOM
+        const box = document.getElementById("my-box");
+        const transitionBtn = document.getElementById("transition-btn");
+        const animationBtn = document.getElementById("animation-btn");
+
+        // 2. Event Listener for the Transition
+        transitionBtn.addEventListener("click", function() {
+            // We are NOT doing pixel math here. 
+            // We just toggle the class. The CSS handles all the smooth animation!
+            box.classList.toggle("moved-state");
+            
+            // Safety measure: remove the other animation class if it's running
+            box.classList.remove("animated-state");
+        });
+
+        // 3. Event Listener for the Keyframe Animation
+        animationBtn.addEventListener("click", function() {
+            // Toggling the class that contains the 'animation' property
+            box.classList.toggle("animated-state");
+            
+            // Safety measure: remove the transition state if it's there
+            box.classList.remove("moved-state");
+        });
+    </script>
+</body>
+</html>

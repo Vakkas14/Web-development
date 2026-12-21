@@ -1,0 +1,16 @@
+<!-- This detects which key the user presses. -->
+<h2>Keyboard Key Detector</h2>
+<p id="result">Press any key...</p>
+
+<script>
+  const result = document.getElementById("result");
+
+  document.addEventListener("keydown", function (event) {
+    // event.key tells us the pressed key
+    result.textContent = `You pressed: ${event.key}`;
+
+    console.log(event.key);
+  });
+</script>
+
+<!--  Examples of event.key values: "a", "Enter", "ArrowUp", and " " (spacebar). -->

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jQuery Shopping Cart</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="product-card">
+    <h1>Wireless Headphones</h1>
+    <p class="price">₹<span id="price">2499</span></p>
+
+    <div class="quantity-controls">
+      <button id="decreaseButton">−</button>
+      <span id="quantity">1</span>
+      <button id="increaseButton">+</button>
+    </div>
+
+    <p>Total: ₹<span id="total">2499</span></p>
+
+    <button id="addCartButton">Add to Cart</button>
+    <p id="message"></p>
+  </main>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jQuery Cart Animation</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      color: white;
+      background: #1e293b;
+    }
+
+    .cart {
+      padding: 10px 16px;
+      border-radius: 20px;
+      background: #334155;
+    }
+
+    #cartCount {
+      display: inline-grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .product-card {
+      width: min(380px, 90%);
+      margin: 70px auto;
+      padding: 25px;
+      text-align: center;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-image {
+      width: 180px;
+      padding: 30px;
+      margin: auto;
+      border-radius: 10px;
+      font-size: 60px;
+      background: #dbeafe;
+    }
+
+    button {
+      padding: 12px 18px;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      cursor: pointer;
+      background: #2563eb;
+    }
+
+    /* Hidden notification before jQuery animation */
+    #notification {
+      position: fixed;
+      z-index: 10;
+      top: 20px;
+      right: 20px;
+      display: none;
+      padding: 15px 20px;
+      color: white;
+      border-radius: 8px;
+      background: #16a34a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>ShopEasy</h2>
+
+    <div class="cart">
+      Cart 🛒 <span id="cartCount">0</span>
+    </div>
+  </header>
+
+  <main class="product-card">
+    <div class="product-image">🎧</div>
+
+    <h1>Wireless Headphones</h1>
+    <p>High-quality sound with 30-hour battery life.</p>
+    <h2>₹2,499</h2>
+
+    <button id="addToCartButton">Add to Cart</button>
+  </main>
+
+  <div id="notification">
+    ✓ Product added to your cart!
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      let cartItems = 0;
+
+      $("#addToCartButton").on("click", function () {
+        cartItems++;
+
+        // 1. Animate the product card
+        $(".product-card")
+          .stop(true, true)
+          .animate(
+            {
+              marginTop: "60px"
+            },
+            150
+          )
+          .animate(
+            {
+              marginTop: "70px"
+            },
+            150
+          );
+
+        // 2. Update and animate cart count
+        $("#cartCount")
+          .text(cartItems)
+          .stop(true, true)
+          .animate(
+            {
+              fontSize: "30px"
+            },
+            150
+          )
+          .animate(
+            {
+              fontSize: "16px"
+            },
+            150
+          );
+
+        // 3. Show notification with animation
+        $("#notification")
+          .stop(true, true)
+          .slideDown(300)
+          .delay(2000)
+          .slideUp(300);
+
+        // 4. Change the button text temporarily
+        $(this)
+          .text("Added ✓")
+          .prop("disabled", true);
+
+        // Restore button after 1 second
+        setTimeout(() => {
+          $("#addToCartButton")
+            .text("Add to Cart")
+            .prop("disabled", false);
+        }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>

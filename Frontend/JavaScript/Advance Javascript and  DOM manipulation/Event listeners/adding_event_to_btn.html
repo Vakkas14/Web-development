@@ -1,0 +1,30 @@
+<!-- Practical use: increase/decrease product quantity in a shopping cart. -->
+<h2>Shopping Cart</h2>
+
+<p>
+  Product: Wireless Headphones <br />
+  Quantity: <span id="quantity">1</span>
+</p>
+
+<button id="decreaseButton">-</button>
+<button id="increaseButton">+</button>
+
+<script>
+  const quantityText = document.getElementById("quantity");
+  const increaseButton = document.getElementById("increaseButton");
+  const decreaseButton = document.getElementById("decreaseButton");
+
+  let quantity = 1;
+
+  increaseButton.addEventListener("click", () => {
+    quantity++;
+    quantityText.textContent = quantity;
+  });
+
+  decreaseButton.addEventListener("click", () => {
+    if (quantity > 1) {
+      quantity--;
+      quantityText.textContent = quantity;
+    }
+  });
+</script>

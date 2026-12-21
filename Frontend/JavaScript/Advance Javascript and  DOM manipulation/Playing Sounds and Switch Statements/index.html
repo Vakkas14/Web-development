@@ -1,0 +1,47 @@
+<!--
+    Keyboard Event + Switch Statement 
+    Use case: a video player controlled by keyboard shortcuts.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Keyboard Shortcuts</title>
+</head>
+<body>
+  <h1>Video Player Keyboard Controls</h1>
+  <p>Press P to play, S to stop, or M to mute.</p>
+
+  <p id="message">Waiting for a keyboard command...</p>
+
+  <script>
+    const message = document.getElementById("message");
+
+    document.addEventListener("keydown", (event) => {
+      // event.key is the key the user pressed
+      const pressedKey = event.key.toLowerCase();
+
+      switch (pressedKey) {
+        case "p":
+          message.textContent = "Video is playing.";
+          console.log("Play video");
+          break;
+
+        case "s":
+          message.textContent = "Video has stopped.";
+          console.log("Stop video");
+          break;
+
+        case "m":
+          message.textContent = "Video is muted.";
+          console.log("Mute video");
+          break;
+
+        default:
+          message.textContent = `The "${pressedKey}" key has no action.`;
+          break;
+      }
+    });
+  </script>
+</body>
+</html>

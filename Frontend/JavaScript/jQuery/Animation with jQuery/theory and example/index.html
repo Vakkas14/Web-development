@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Animations Sandbox</title>
+    <style>
+        /* ==========================================
+           CSS STYLES
+           ========================================== */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+
+        .control-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            margin: 4px;
+            border: 1px solid #ccc;
+            background-color: #e0e0e0;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: #d0d0d0;
+        }
+
+        /* The target element we will animate */
+        .box {
+            width: 150px;
+            height: 150px;
+            background-color: #e74c3c;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* A specific container for the slide toggle example */
+        .dropdown-container {
+            margin-top: 20px;
+            width: 300px;
+        }
+        
+        .dropdown-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .dropdown-content {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            display: none; /* Hidden by default */
+            border-radius: 0 0 4px 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         HTML STRUCTURE
+         ========================================== -->
+    
+    <div class="control-panel">
+        <h3>1. Display Effects</h3>
+        <button id="hide-btn" class="btn">.hide()</button>
+        <button id="show-btn" class="btn">.show(1000)</button>
+        <button id="toggle-btn" class="btn">.toggle('fast')</button>
+    </div>
+
+    <div class="control-panel">
+        <h3>2. Fading Effects</h3>
+        <button id="fade-out-btn" class="btn">.fadeOut('slow')</button>
+        <button id="fade-in-btn" class="btn">.fadeIn(800)</button>
+        <button id="fade-to-btn" class="btn">.fadeTo(500, 0.5)</button>
+    </div>
+
+    <div class="control-panel">
+        <h3>3. Custom & Queued Animations</h3>
+        <button id="animate-btn" class="btn">.animate() Custom</button>
+        <button id="chain-btn" class="btn">Chained Animation</button>
+        <button id="callback-btn" class="btn">Animation with Callback</button>
+    </div>
+
+    <!-- The Box that will be animated -->
+    <div class="box">Target Box</div>
+
+    <!-- The Dropdown for sliding effects -->
+    <div class="dropdown-container">
+        <div class="dropdown-header" id="slide-toggle-btn">
+            Click to Slide Toggle Menu &#9660;
+        </div>
+        <div class="dropdown-content">
+            <p>This content slides up and down smoothly.</p>
+            <p>jQuery calculates the height dynamically!</p>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         JQUERY CDN & CUSTOM SCRIPT
+         ========================================== -->
+    
+    <!-- 1. Load jQuery First -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- 2. Write custom logic -->
+    <script>
+        $(document).ready(function() {
+            
+            // --- 1. DISPLAY EFFECTS ---
+            $("#hide-btn").on("click", function() {
+                $(".box").hide(); // Instantly disappears
+            });
+
+            $("#show-btn").on("click", function() {
+                $(".box").show(1000); // Animates size and opacity over 1 second
+            });
+
+            $("#toggle-btn").on("click", function() {
+                $(".box").toggle("fast"); // Toggles over 200ms
+            });
+
+
+            // --- 2. FADING EFFECTS ---
+            $("#fade-out-btn").on("click", function() {
+                $(".box").fadeOut("slow"); // Fades out over 600ms
+            });
+
+            $("#fade-in-btn").on("click", function() {
+                $(".box").fadeIn(800); // Fades in over 800ms
+            });
+
+            $("#fade-to-btn").on("click", function() {
+                $(".box").fadeTo(500, 0.5); // Drops opacity to 50% over 500ms
+            });
+
+
+            // --- 3. SLIDING EFFECTS ---
+            $("#slide-toggle-btn").on("click", function() {
+                $(".dropdown-content").slideToggle(); // Animates height up/down
+            });
+
+
+            // --- 4. CUSTOM ANIMATION ---
+            $("#animate-btn").on("click", function() {
+                // Modifies numeric CSS properties smoothly
+                $(".box").animate({
+                    opacity: 0.8,
+                    width: "300px",          // Absolute change
+                    height: "+=20px",        // Relative math (adds 20px)
+                    borderRadius: "50px"     // camelCase formatting
+                }, 1000);
+            });
+
+
+            // --- 5. CHAINING & CALLBACKS ---
+            $("#chain-btn").on("click", function() {
+                // Executes one after the other automatically
+                $(".box").slideUp(500).slideDown(500).fadeTo(500, 0.2).fadeTo(500, 1);
+            });
+
+            $("#callback-btn").on("click", function() {
+                // The function inside executes ONLY when fadeOut finishes
+                $(".box").fadeOut(1000, function() {
+                    
+                    // 'this' refers to the .box element
+                    $(this).text("I finished fading!").css("background-color", "#8e44ad").fadeIn(1000);
+                    
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>

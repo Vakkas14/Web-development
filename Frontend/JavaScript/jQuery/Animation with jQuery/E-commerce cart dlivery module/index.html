@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fernweh Audio — Cart & Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">🎧</div>
+    <div>
+      <h1>Fernweh</h1>
+      <span>Audio Goods</span>
+    </div>
+  </div>
+  <div class="nav-actions">
+    <button id="viewCartButton" class="cart-btn">
+      Cart <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ SHOP PAGE ============ -->
+<main id="shopPage" class="page active">
+  <div class="page-head">
+    <div class="eyebrow">Catalog</div>
+    <h2>Sound gear, chosen carefully</h2>
+    <p>Four essentials, built for people who actually listen. Add what you need, quantities included.</p>
+  </div>
+  <div id="productGrid" class="grid"></div>
+</main>
+
+<!-- ============ CART PAGE ============ -->
+<main id="cartPage" class="page">
+  <div class="page-head">
+    <div class="eyebrow">Step 1 of 2</div>
+    <h2>Your cart</h2>
+    <p>Review quantities before you head to delivery details.</p>
+  </div>
+
+  <div class="cart-layout">
+    <div class="cart-card">
+      <div id="cartItems"></div>
+      <div id="emptyCartMessage">
+        <span class="emoji">🛒</span>
+        Your cart is empty. Go find something to love.
+      </div>
+    </div>
+
+    <div id="summaryBox" class="summary-card">
+      <h3>Order Summary</h3>
+      <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal" class="mono">₹0</span></div>
+      <div class="summary-row"><span>Delivery</span><span id="sumDelivery" class="mono">₹0</span></div>
+      <div class="summary-row total"><span>Total</span><span id="sumTotal">₹0</span></div>
+      <button id="toDeliveryButton" class="primary">Proceed to Delivery →</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ DELIVERY / CHECKOUT PAGE ============ -->
+<main id="deliveryPage" class="page">
+  <div class="page-head">
+    <div class="eyebrow">Step 2 of 2</div>
+    <h2>Delivery details</h2>
+    <p>Tell us where this goes, then place your order.</p>
+  </div>
+
+  <div class="checkout-layout">
+    <div class="form-card">
+      <h3>Shipping address</h3>
+      <div class="field">
+        <label>Full name</label>
+        <input type="text" id="fullName" placeholder="Aarav Sharma" />
+      </div>
+      <div class="field">
+        <label>Address</label>
+        <input type="text" id="address" placeholder="Flat no, street, area" />
+      </div>
+      <div class="field field-row">
+        <div>
+          <label>City</label>
+          <input type="text" id="city" placeholder="Aurangabad" />
+        </div>
+        <div>
+          <label>Pincode</label>
+          <input type="text" id="pincode" placeholder="431001" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Phone</label>
+        <input type="text" id="phone" placeholder="98xxxxxxx0" />
+      </div>
+      <div class="field">
+        <label>Payment method</label>
+        <div class="pay-options">
+          <div class="pay-opt selected" data-method="COD">Cash on Delivery</div>
+          <div class="pay-opt" data-method="UPI">UPI</div>
+          <div class="pay-opt" data-method="CARD">Card</div>
+        </div>
+      </div>
+      <button id="placeOrderButton" class="primary" style="width:100%; margin-top:6px;">Place Order</button>
+    </div>
+
+    <div class="summary-card">
+      <h3>Order Summary</h3>
+      <div id="checkoutItemsMini"></div>
+      <div class="summary-row total"><span>Total</span><span id="sumTotal2">₹0</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ TRACKING / CONFIRMATION PAGE ============ -->
+<main id="trackPage" class="page">
+  <div class="track-card">
+    <div class="order-id mono" id="orderIdLabel">Order #FW-0000</div>
+    <h2>Your order is on its way</h2>
+    <p class="sub">We'll walk you through it, live.</p>
+
+    <div class="track-route">
+      <div class="track-line"><div id="trackFill" class="track-line-fill"></div></div>
+      <div id="trackMover" class="track-mover">📦</div>
+    </div>
+
+    <div class="track-stages">
+      <div class="stage" data-stage="0">
+        <div class="stage-dot">1</div>
+        <div class="stage-label">Confirmed</div>
+      </div>
+      <div class="stage" data-stage="1">
+        <div class="stage-dot">2</div>
+        <div class="stage-label">Packed</div>
+      </div>
+      <div class="stage" data-stage="2">
+        <div class="stage-dot">3</div>
+        <div class="stage-label">Out for delivery</div>
+      </div>
+      <div class="stage" data-stage="3">
+        <div class="stage-dot">4</div>
+        <div class="stage-label">Delivered</div>
+      </div>
+    </div>
+
+    <div id="successBanner" class="success-banner">✓ Delivered! Thanks for shopping with Fernweh.</div>
+    <button id="backToShopButton" class="ghost">Back to shop</button>
+  </div>
+</main>
+
+<div id="notification"></div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

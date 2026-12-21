@@ -1,0 +1,18 @@
+{
+  "name": "backend-postgresql-section-33",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Section 33 PostgreSQL — World Capital Quiz, Travel Tracker, Family Travel Tracker, and Permalist.",
+  "scripts": {
+    "quiz": "node 8.2-World-Capital-Quiz/index.js",
+    "travel": "node 8.3-Travel-Tracker/index.js",
+    "family": "node 8.5-Family-Travel-Tracker/index.js",
+    "permalist": "node 8.6-Permalist-Project/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "pg": "^8.13.0"
+  }
+}

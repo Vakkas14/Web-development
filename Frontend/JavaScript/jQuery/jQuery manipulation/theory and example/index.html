@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Manipulation Sandbox</title>
+    <style>
+        /* CSS STYLES */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background-color: #ddd;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        #pet-img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+
+        /* Classes to be added/removed by jQuery */
+        .active-btn {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            border: 2px solid #2980b9;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HTML STRUCTURE -->
+    <h1 id="main-title">Original Title</h1>
+    
+    <div class="card">
+        <h3>Buttons to Manipulate</h3>
+        <button class="btn">Target Button 1</button>
+        <button class="btn">Target Button 2</button>
+    </div>
+
+    <div class="card">
+        <h3>Attributes to Manipulate</h3>
+        <a href="https://google.com" id="search-link" target="_blank">Current Link: Google</a>
+        
+        <!-- Using a placeholder image for demonstration -->
+        <img src="https://via.placeholder.com/200x150/ff7675/ffffff?text=Image+A" alt="Placeholder A" id="pet-img">
+    </div>
+
+    <div class="card" style="background-color: #ffeaa7;">
+        <h3>Control Panel (Click these to execute jQuery)</h3>
+        <button id="run-styles" class="btn">1. Change Styles via .css()</button>
+        <button id="run-classes" class="btn">2. Toggle Classes</button>
+        <button id="run-text" class="btn">3. Manipulate Text & HTML</button>
+        <button id="run-attr" class="btn">4. Manipulate Attributes</button>
+    </div>
+
+    <!-- JQUERY CDN & CUSTOM SCRIPT -->
+    
+    <!-- 1. Load jQuery First -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- 2. Write custom logic -->
+    <script>
+        // $(document).ready ensures the HTML is fully loaded before jQuery runs
+        $(document).ready(function() {
+            
+            // 1. MANIPULATING STYLES
+            $("#run-styles").on("click", function() {
+                // Passing an object to change multiple CSS properties at once
+                $("#main-title").css({
+                    "background-color": "#2d3436",
+                    "color": "#00b894",
+                    "padding": "10px",
+                    "border-radius": "5px"
+                });
+            });
+
+            // 2. MANIPULATING CLASSES
+            $("#run-classes").on("click", function() {
+                // Toggles the 'active-btn' class on all elements with class 'btn'
+                // (except the control panel buttons for clarity)
+                $(".card .btn:not(#run-styles, #run-classes, #run-text, #run-attr)").toggleClass("active-btn");
+            });
+
+            // 3. MANIPULATING TEXT AND HTML
+            $("#run-text").on("click", function() {
+                // .text() treats input as raw text (tags will show up as text on screen)
+                $(".card .btn:first").text("<em>Changed Text</em>");
+                
+                // .html() parses the tags and renders them correctly
+                $("#main-title").html("Title changed via <strong>.html()</strong>");
+            });
+
+            // 4. MANIPULATING ATTRIBUTES
+            $("#run-attr").on("click", function() {
+                // Update the href attribute of the link
+                $("#search-link").attr("href", "https://wikipedia.org");
+                $("#search-link").text("Current Link: Wikipedia");
+
+                // Update the src attribute of the image
+                $("#pet-img").attr("src", "https://via.placeholder.com/200x150/74b9ff/ffffff?text=Image+B");
+            });
+            
+        });
+    </script>
+</body>
+</html>

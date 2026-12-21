@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shopping Cart Quantity Controller</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 50px auto;
+      text-align: center;
+    }
+
+    .card {
+      padding: 25px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+
+    #status {
+      padding: 10px;
+      background: #f1f5f9;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Shopping Cart</h1>
+    <h2 id="productName"></h2>
+    <p>Price: ₹<span id="price"></span></p>
+    <p>Quantity: <strong id="quantity"></strong></p>
+    <p>Total: ₹<strong id="total"></strong></p>
+
+    <p id="status">
+      Press <b>+</b> to add, <b>-</b> to remove, and <b>R</b> to reset.
+    </p>
+  </div>
+
+  <script>
+    // OBJECT: Stores all data and actions for one cart item
+    const cartItem = {
+      name: "Wireless Headphones",
+      price: 2499,
+      quantity: 1,
+
+      // METHOD: increases the quantity
+      increaseQuantity: function () {
+        this.quantity++;
+      },
+
+      // METHOD: prevents quantity from going below 1
+      decreaseQuantity: function () {
+        if (this.quantity > 1) {
+          this.quantity--;
+        }
+      },
+
+      // METHOD: resets the cart item quantity
+      resetQuantity: function () {
+        this.quantity = 1;
+      },
+
+      // METHOD: calculates total price
+      getTotal: function () {
+        return this.price * this.quantity;
+      }
+    };
+
+    // DOT NOTATION: Selecting HTML elements
+    const productName = document.getElementById("productName");
+    const price = document.getElementById("price");
+    const quantity = document.getElementById("quantity");
+    const total = document.getElementById("total");
+    const status = document.getElementById("status");
+
+    // FUNCTION: Updates the webpage using object values
+    function updateCartUI(message) {
+      productName.textContent = cartItem.name;
+      price.textContent = cartItem.price;
+      quantity.textContent = cartItem.quantity;
+      total.textContent = cartItem.getTotal();
+      status.textContent = message;
+    }
+
+    // Show initial product information
+    updateCartUI("Cart is ready.");
+
+    // EVENT LISTENER:
+    // The callback runs only when the user presses a keyboard key.
+    document.addEventListener("keydown", function (event) {
+      const pressedKey = event.key.toLowerCase();
+
+      switch (pressedKey) {
+        case "+":
+          cartItem.increaseQuantity();
+          updateCartUI("One item added to your cart.");
+          break;
+
+        case "-":
+          cartItem.decreaseQuantity();
+          updateCartUI("One item removed from your cart.");
+          break;
+
+        case "r":
+          cartItem.resetQuantity();
+          updateCartUI("Cart quantity reset to 1.");
+          break;
+
+        default:
+          // No action for other keys
+          break;
+      }
+    });
+  </script>
+</body>
+</html>
+
+<!-- 
+    Combined Real-Life Example: Product Quantity Controller
+    This is similar to a shopping cart. The user can:
+    Press + to add one product
+    Press - to remove one product
+    Press r to reset the quantity
+ -->

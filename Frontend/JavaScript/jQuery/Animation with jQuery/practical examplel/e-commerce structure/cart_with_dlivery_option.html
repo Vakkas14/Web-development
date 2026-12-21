@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEasy Cart</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #1e293b;
+      background: #f1f5f9;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      color: white;
+      background: #1e293b;
+    }
+
+    .nav-button {
+      color: white;
+      background: #334155;
+    }
+
+    #cartCount {
+      display: inline-grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .page {
+      display: none;
+      width: min(900px, 92%);
+      margin: 50px auto;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .product-card,
+    .cart-card {
+      padding: 25px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-card {
+      max-width: 400px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .product-image {
+      padding: 30px;
+      border-radius: 12px;
+      font-size: 70px;
+      background: #dbeafe;
+    }
+
+    button {
+      padding: 11px 16px;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      cursor: pointer;
+      background: #2563eb;
+    }
+
+    #addToCartButton,
+    #deliverButton {
+      background: #16a34a;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .item-details {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .item-icon {
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 30px;
+      background: #dbeafe;
+    }
+
+    .remove-btn {
+      background: #dc2626;
+    }
+
+    .cart-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    #emptyCartMessage {
+      padding: 30px;
+      text-align: center;
+      color: #64748b;
+    }
+
+    #notification {
+      position: fixed;
+      z-index: 10;
+      top: 20px;
+      right: 20px;
+      display: none;
+      padding: 15px 20px;
+      color: white;
+      border-radius: 8px;
+      background: #16a34a;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    #deliveryMessage {
+      display: none;
+      padding: 18px;
+      margin-top: 20px;
+      text-align: center;
+      color: #166534;
+      border-radius: 8px;
+      background: #dcfce7;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h2>ShopEasy</h2>
+
+    <button id="viewCartButton" class="nav-button">
+      Cart 🛒 <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Product Page -->
+  <main id="productPage" class="page active">
+    <section class="product-card">
+      <div class="product-image">🎧</div>
+
+      <h1>Wireless Headphones</h1>
+      <p>High-quality sound with 30-hour battery life.</p>
+      <h2>₹2,499</h2>
+
+      <button id="addToCartButton">Add to Cart</button>
+    </section>
+  </main>
+
+  <!-- Cart Page -->
+  <main id="cartPage" class="page">
+    <section class="cart-card">
+      <h1>Your Shopping Cart</h1>
+
+      <div id="cartItems"></div>
+
+      <p id="emptyCartMessage">Your cart is empty.</p>
+
+      <div id="cartFooter" class="cart-footer">
+        <h2>Total: ₹<span id="cartTotal">0</span></h2>
+        <button id="deliverButton">Deliver Order</button>
+      </div>
+
+      <div id="deliveryMessage">
+        ✓ Order placed successfully! Your order will be delivered soon.
+      </div>
+    </section>
+  </main>
+
+  <div id="notification">✓ Product added to your cart!</div>
+
+  <script>
+    $(document).ready(function () {
+      const product = {
+        id: 1,
+        name: "Wireless Headphones",
+        price: 2499,
+        icon: "🎧"
+      };
+
+      let cart = [];
+
+      function showNotification(message) {
+        $("#notification")
+          .text(message)
+          .stop(true, true)
+          .slideDown(300)
+          .delay(1800)
+          .slideUp(300);
+      }
+
+      function updateCartUI() {
+        const totalItems = cart.length;
+        const totalAmount = cart.reduce((total, item) => total + item.price, 0);
+
+        $("#cartCount").text(totalItems);
+        $("#cartTotal").text(totalAmount);
+
+        $("#cartItems").empty();
+
+        if (cart.length === 0) {
+          $("#emptyCartMessage").show();
+          $("#cartFooter").hide();
+          return;
+        }
+
+        $("#emptyCartMessage").hide();
+        $("#cartFooter").show();
+
+        cart.forEach((item) => {
+          const cartItemHTML = `
+            <div class="cart-item" data-id="${item.id}">
+              <div class="item-details">
+                <div class="item-icon">${item.icon}</div>
+
+                <div>
+                  <strong>${item.name}</strong>
+                  <p>₹${item.price}</p>
+                </div>
+              </div>
+
+              <button class="remove-btn" data-id="${item.id}">
+                Remove
+              </button>
+            </div>
+          `;
+
+          $(cartItemHTML)
+            .hide()
+            .appendTo("#cartItems")
+            .slideDown(300);
+        });
+      }
+
+      function showPage(pageId) {
+        $(".page.active").fadeOut(200, function () {
+          $(this).removeClass("active");
+
+          $(`#${pageId}`)
+            .addClass("active")
+            .hide()
+            .fadeIn(250);
+        });
+      }
+
+      // Add product to cart
+      $("#addToCartButton").on("click", function () {
+        cart.push({ ...product });
+
+        updateCartUI();
+        showNotification("✓ Product added to your cart!");
+
+        $("#cartCount")
+          .stop(true, true)
+          .animate({ fontSize: "30px" }, 150)
+          .animate({ fontSize: "16px" }, 150);
+      });
+
+      // Open cart page
+      $("#viewCartButton").on("click", function () {
+        showPage("cartPage");
+      });
+
+      // Remove product from cart
+      $("#cartItems").on("click", ".remove-btn", function () {
+        const productId = Number($(this).data("id"));
+
+        // Remove item from the JavaScript cart array
+        cart = cart.filter((item) => item.id !== productId);
+
+        // Animate the cart item before refreshing the UI
+        $(this)
+          .closest(".cart-item")
+          .slideUp(300, function () {
+            updateCartUI();
+          });
+
+        showNotification("Product removed from cart.");
+      });
+
+      // Deliver order
+      $("#deliverButton").on("click", function () {
+        if (cart.length === 0) {
+          showNotification("Your cart is empty.");
+          return;
+        }
+
+        $(this).prop("disabled", true).text("Placing Order...");
+
+        // Simulate a server/API request
+        setTimeout(() => {
+          cart = [];
+          updateCartUI();
+
+          $("#deliveryMessage")
+            .hide()
+            .fadeIn(400)
+            .delay(3000)
+            .fadeOut(400);
+
+          $("#deliverButton")
+            .prop("disabled", false)
+            .text("Deliver Order");
+
+          showNotification("✓ Order placed successfully!");
+        }, 1200);
+      });
+
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!-- A callback is a function passed to another function so it can run later. -->
+<button id="saveButton">Save Profile</button>
+<p id="message"></p>
+
+<script>
+  const saveButton = document.getElementById("saveButton");
+  const message = document.getElementById("message");
+
+  // This anonymous function is the callback.
+  // It runs only after the user clicks the button.
+  saveButton.addEventListener("click", function () {
+    message.textContent = "Profile saved successfully!";
+    message.style.color = "green";
+  });
+</script>
+
+<!-- The callback does not run immediately. It waits until the "click" event happens. -->

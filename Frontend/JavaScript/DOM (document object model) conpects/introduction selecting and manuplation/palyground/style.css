@@ -1,0 +1,36 @@
+        /* Pre-defined CSS classes that we will apply using JavaScript */
+        body {
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+            padding: 20px;
+        }
+
+        .card {
+            border: 2px solid #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+        }
+
+        /* We will toggle this class on and off with JavaScript */
+        .dark-theme {
+            background-color: #222;
+            color: #fff;
+        }
+
+        .dark-theme .card {
+            border-color: #555;
+        }
+
+        /* We will use JS to add this class to list items */
+        .highlighted {
+            background-color: yellow;
+            color: black;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }

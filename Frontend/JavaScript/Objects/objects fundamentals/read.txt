@@ -1,0 +1,13 @@
+JavaScript Object Fundamentals
+============================
+
+An object in JavaScript is a fundamental data structure that stores related data (properties) and behavior (methods) together as key-value pairs inside curly braces {}.
+
+Core Concepts Covered:
+1. Object Literals: Creating objects directly using {} syntax.
+2. Object Properties: Storing diverse data types (strings, numbers, booleans, arrays, nested objects, null).
+3. Object Methods & `this`: Functions stored as properties inside an object, using shorthand syntax and `this` to access object data.
+4. Accessing Properties: Dot notation (obj.key) vs. Bracket notation (obj["key"]) including dynamic keys and keys with spaces.
+5. Updating & Deleting Properties: Modifying existing property values, adding new properties, and removing properties with the `delete` operator.
+6. Nested Objects: Organizing hierarchical data by storing objects inside other objects.
+7. Arrays of Objects: Managing collections of structured records (e.g., students, products, users).

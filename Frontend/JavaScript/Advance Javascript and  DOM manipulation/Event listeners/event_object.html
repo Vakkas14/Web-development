@@ -1,0 +1,38 @@
+<!-- Practical use: a login form that prevents page refresh and reads user input. -->
+<form id="loginForm">
+  <input
+    id="email"
+    type="email"
+    placeholder="Enter your email"
+    required
+  />
+
+  <button type="submit">Login</button>
+</form>
+
+<p id="message"></p>
+
+<script>
+  const loginForm = document.getElementById("loginForm");
+  const emailInput = document.getElementById("email");
+  const message = document.getElementById("message");
+
+  loginForm.addEventListener("submit", function (event) {
+    // Stops the form from refreshing the page
+    event.preventDefault();
+
+    // event.target is the element that triggered the event
+    console.log(event.target); // The form element
+
+    const email = emailInput.value.trim();
+
+    if (email === "") {
+      message.textContent = "Please enter your email.";
+      message.style.color = "red";
+      return;
+    }
+
+    message.textContent = `Login request sent for: ${email}`;
+    message.style.color = "green";
+  });
+</script>

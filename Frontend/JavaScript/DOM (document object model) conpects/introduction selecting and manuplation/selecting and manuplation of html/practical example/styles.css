@@ -1,0 +1,40 @@
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+    }
+
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .completed {
+      background-color: #e8f7ee;
+      color: #187a3d;
+      text-decoration: line-through;
+      border-color: #36a269;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .completeButton {
+      color: white;
+      background-color: #2563eb;
+    }
+
+    #resetButton {
+      color: white;
+      background-color: #dc2626;
+      margin-bottom: 10px;
+    }

@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #011f3f;
+  color: #fef2bf;
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+
+body.game-over {
+  background: #b91c1c;
+}
+
+.game-container {
+  padding: 2rem;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  margin-bottom: 1rem;
+  letter-spacing: 0.04em;
+}
+
+#start-btn {
+  background: #fef2bf;
+  color: #011f3f;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 2rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, 160px);
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.pad {
+  width: 160px;
+  height: 160px;
+  border: 8px solid #000000;
+  border-radius: 22%;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.green { background: #16a34a; }
+.red { background: #dc2626; }
+.yellow { background: #eab308; }
+.blue { background: #2563eb; }
+
+.pad.pressed {
+  filter: brightness(1.65);
+  box-shadow: 0 0 24px #ffffff;
+  transform: scale(0.95);
+}
+
+.hint {
+  color: #cbd5e1;
+}
+
+@media (max-width: 420px) {
+  .board {
+    grid-template-columns: repeat(2, 130px);
+    gap: 1rem;
+  }
+  .pad {
+    width: 130px;
+    height: 130px;
+  }
+}

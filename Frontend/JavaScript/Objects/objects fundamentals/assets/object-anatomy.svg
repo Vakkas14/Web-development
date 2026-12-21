@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="820" height="420" fill="#0f172a" rx="12"/>
+  <text x="410" y="38" fill="#f8fafc" font-size="20" font-weight="bold" text-anchor="middle">JavaScript Object Fundamentals — Anatomy</text>
+
+  <!-- Main Object Box -->
+  <rect x="40" y="65" width="440" height="320" fill="#1e293b" stroke="#38bdf8" stroke-width="2" rx="10"/>
+  <text x="60" y="95" fill="#38bdf8" font-size="16" font-weight="bold">const student = {</text>
+
+  <!-- Primitive Property -->
+  <rect x="70" y="110" width="380" height="40" fill="#0f172a" stroke="#475569" rx="6"/>
+  <text x="85" y="135" fill="#a5f3fc" font-size="14">name: <tspan fill="#fde047">"Amit"</tspan>,</text>
+  <text x="330" y="135" fill="#94a3b8" font-size="12">Primitive Property</text>
+
+  <!-- Array Property -->
+  <rect x="70" y="160" width="380" height="40" fill="#0f172a" stroke="#475569" rx="6"/>
+  <text x="85" y="185" fill="#a5f3fc" font-size="14">skills: <tspan fill="#86efac">["HTML", "JS"]</tspan>,</text>
+  <text x="330" y="185" fill="#94a3b8" font-size="12">Array Property</text>
+
+  <!-- Nested Object -->
+  <rect x="70" y="210" width="380" height="75" fill="#0f172a" stroke="#c084fc" rx="6"/>
+  <text x="85" y="232" fill="#c084fc" font-size="14">address: {</text>
+  <text x="105" y="254" fill="#e9d5ff" font-size="13">city: "Pune", pincode: 411001</text>
+  <text x="85" y="274" fill="#c084fc" font-size="14">},</text>
+  <text x="330" y="232" fill="#c084fc" font-size="12">Nested Object</text>
+
+  <!-- Method -->
+  <rect x="70" y="295" width="380" height="55" fill="#0f172a" stroke="#34d399" rx="6"/>
+  <text x="85" y="317" fill="#34d399" font-size="14">greet() {</text>
+  <text x="105" y="337" fill="#a7f3d0" font-size="13">return `Hi, ${this.name}`;</text>
+  <text x="330" y="317" fill="#34d399" font-size="12">Object Method</text>
+
+  <text x="60" y="373" fill="#38bdf8" font-size="16" font-weight="bold">};</text>
+
+  <!-- Right Side: Access & Operations -->
+  <rect x="510" y="65" width="270" height="145" fill="#1e293b" stroke="#fbbf24" stroke-width="2" rx="10"/>
+  <text x="530" y="95" fill="#fbbf24" font-size="15" font-weight="bold">Property Access</text>
+  <text x="530" y="125" fill="#e2e8f0" font-size="13">Dot:     student.name</text>
+  <text x="530" y="150" fill="#e2e8f0" font-size="13">Bracket: student["name"]</text>
+  <text x="530" y="175" fill="#e2e8f0" font-size="13">Nested:  student.address.city</text>
+  <text x="530" y="198" fill="#94a3b8" font-size="11">Use [key] for dynamic keys or spaces</text>
+
+  <rect x="510" y="230" width="270" height="155" fill="#1e293b" stroke="#f87171" stroke-width="2" rx="10"/>
+  <text x="530" y="260" fill="#f87171" font-size="15" font-weight="bold">Mutations &amp; Collections</text>
+  <text x="530" y="290" fill="#e2e8f0" font-size="13">Update: student.age = 22;</text>
+  <text x="530" y="315" fill="#e2e8f0" font-size="13">Add:    student.grade = "A";</text>
+  <text x="530" y="340" fill="#e2e8f0" font-size="13">Delete: delete student.age;</text>
+  <text x="530" y="365" fill="#94a3b8" font-size="11">Array of Objects: [{...}, {...}]</text>
+</svg>

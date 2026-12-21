@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Task Planner</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+    }
+
+    .app {
+      width: min(90%, 500px);
+      padding: 24px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #1e293b;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    #taskInput {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #addButton {
+      color: white;
+      background: #2563eb;
+    }
+
+    #taskList {
+      padding: 0;
+      margin: 20px 0;
+      list-style: none;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .task-text {
+      flex: 1;
+      color: #334155;
+    }
+
+    .completed .task-text {
+      color: #64748b;
+      text-decoration: line-through;
+    }
+
+    .complete-btn {
+      color: white;
+      background: #16a34a;
+    }
+
+    .delete-btn {
+      color: white;
+      background: #dc2626;
+    }
+
+    #taskCount {
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <h1>Daily Task Planner</h1>
+    <p id="taskCount">0 tasks remaining</p>
+
+    <div class="input-area">
+      <input id="taskInput" type="text" placeholder="Add a new task..." />
+      <button id="addButton">Add Task</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </main>
+
+  <script>
+    // Selecting DOM elements
+    const taskInput = document.getElementById("taskInput");
+    const addButton = document.getElementById("addButton");
+    const taskList = document.getElementById("taskList");
+    const taskCount = document.getElementById("taskCount");
+
+    // Updates the number of incomplete tasks
+    function updateTaskCount() {
+      const incompleteTasks = document.querySelectorAll(
+        ".task:not(.completed)"
+      ).length;
+
+      taskCount.textContent = `${incompleteTasks} task(s) remaining`;
+    }
+
+    // Creates and adds a new task
+    function addTask() {
+      const taskText = taskInput.value.trim();
+
+      if (taskText === "") {
+        alert("Please enter a task.");
+        return;
+      }
+
+      // Creating elements through DOM
+      const taskItem = document.createElement("li");
+      const text = document.createElement("span");
+      const completeButton = document.createElement("button");
+      const deleteButton = document.createElement("button");
+
+      // Adding classes and content
+      taskItem.classList.add("task");
+      text.classList.add("task-text");
+      completeButton.classList.add("complete-btn");
+      deleteButton.classList.add("delete-btn");
+
+      text.textContent = taskText;
+      completeButton.textContent = "Complete";
+      deleteButton.textContent = "Delete";
+
+      // Mark task as completed
+      completeButton.addEventListener("click", () => {
+        taskItem.classList.toggle("completed");
+
+        completeButton.textContent = taskItem.classList.contains("completed")
+          ? "Undo"
+          : "Complete";
+
+        updateTaskCount();
+      });
+
+      // Remove task from the page
+      deleteButton.addEventListener("click", () => {
+        taskItem.remove();
+        updateTaskCount();
+      });
+
+      // Add elements to the page
+      taskItem.append(text, completeButton, deleteButton);
+      taskList.appendChild(taskItem);
+
+      // Clear input after adding the task
+      taskInput.value = "";
+      taskInput.focus();
+
+      updateTaskCount();
+    }
+
+    // Add task when button is clicked
+    addButton.addEventListener("click", addTask);
+
+    // Add task when Enter key is pressed
+    taskInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        addTask();
+      }
+    });
+  </script>
+</body>
+</html>

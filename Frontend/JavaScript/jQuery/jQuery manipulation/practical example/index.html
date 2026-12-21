@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jQuery Product Card Example</title>
+
+  <!-- jQuery Library -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      place-items: center;
+      background: #f1f5f9;
+    }
+
+    .product-card {
+      width: 320px;
+      padding: 24px;
+      text-align: center;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    #productImage {
+      width: 180px;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px 14px;
+      margin: 5px;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #2563eb;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="product-card">
+    <h1 id="productName">Wireless Headphones</h1>
+
+    <img
+      id="productImage"
+      src="./assets/headphone.jpg"
+      alt="Wireless Headphones"
+    />
+
+    <p id="productPrice">Price: ₹2,499</p>
+    <p class="stock-status">In Stock</p>
+
+    <button id="offerButton">Show Offer</button>
+    <button id="themeButton">Change Card Style</button>
+    <button id="imageButton">Change Product Image</button>
+  </main>
+
+  <script>
+    // Wait until the complete HTML page is loaded.
+    $(document).ready(function () {
+
+    
+      // 1. SELECTING ELEMENTS WITH jQUERY
+      // Select by ID
+      const productName = $("#productName");
+
+      // Select by class
+      const stockStatus = $(".stock-status");
+
+      // Select by HTML tag
+      const allButtons = $("button");
+
+      console.log(productName.text());
+      console.log(stockStatus.text());
+      console.log(`Total buttons: ${allButtons.length}`);
+
+
+
+      // 2. MANIPULATING TEXT WITH jQUERY
+      $("#offerButton").on("click", function () {
+        // .text() changes the visible text of an element.
+        $("#productPrice").text("Special Offer Price: ₹1,999");
+
+        // Change button text
+        $(this).text("Offer Applied ✓");
+
+        // .html() allows HTML tags inside the content.
+        $(".stock-status").html("<strong>Offer active for today only!</strong>");
+      });
+
+
+     
+      // 3. MANIPULATING STYLES WITH jQUERY
+      $("#themeButton").on("click", function () {
+        // .css() changes CSS directly through jQuery.
+        $(".product-card").css({
+          "background-color": "#eff6ff",
+          "border": "2px solid #2563eb",
+          "transform": "scale(1.03)",
+          "transition": "all 0.3s ease"
+        });
+
+        // Change text style.
+        $("#productName").css({
+          "color": "#1d4ed8",
+          "font-size": "30px"
+        });
+
+        // .fadeOut() and .fadeIn() create animations.
+        $(".stock-status").fadeOut(200).fadeIn(400);
+      });
+
+
+     
+      // 4. MANIPULATING ATTRIBUTES WITH jQUERY
+      $("#imageButton").on("click", function () {
+        // .attr() reads or changes HTML attributes.
+        $("#productImage").attr(
+          "src",
+          "https://www.pexels.com/photo/close-up-of-headphones-on-a-groovebox-12575727/"
+        );
+
+        // Change image alternative text.
+        $("#productImage").attr("alt", "New blue wireless headphones");
+
+        // Read an attribute value.
+        const imageSource = $("#productImage").attr("src");
+        console.log("New image source:", imageSource);
+
+        $(this).text("Image Updated ✓");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+JavaScript Built-in Object Methods
+==================================
+
+JavaScript provides built-in static methods on the global `Object` constructor to inspect, copy, merge, and protect objects safely.
+
+Core Methods Covered:
+1. Object.keys(obj)          - Returns an array of an object's own enumerable property names.
+2. Object.values(obj)        - Returns an array of an object's own enumerable property values.
+3. Object.entries(obj)       - Returns an array of [key, value] pairs for iteration or conversion.
+4. Object.assign(target, src)- Copies own enumerable properties from source(s) to target (shallow copy).
+5. Object.freeze(obj)        - Prevents adding, deleting, or changing properties (shallow freeze).
+6. Object.seal(obj)          - Prevents adding or deleting properties; allows updating existing writable ones.
+7. Object.hasOwn(obj, prop)  - Returns true if `prop` is a direct own property (ignores prototype chain).

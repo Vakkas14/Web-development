@@ -1,0 +1,19 @@
+{
+  "name": "backend-apis-section-28",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Section 28 APIs — JSON, Axios, API Authentication, REST APIs, and Secrets Project.",
+  "scripts": {
+    "json": "node 5.2-JSON/index.js",
+    "axios": "node 5.3-Axios/index.js",
+    "auth": "node 5.4-API-Authentication/index.js",
+    "rest": "node 5.5-REST-APIs/index.js",
+    "secrets": "node 5.6-Secrets-Project/index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

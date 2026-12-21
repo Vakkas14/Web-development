@@ -1,0 +1,22 @@
+{
+  "name": "backend-authentication-section-35",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Section 35 Authentication & Security — progression from basic auth to bcrypt, sessions, dotenv, and Google OAuth.",
+  "scripts": {
+    "lv1": "node 9.1-Authentication-Lv.1/index.js",
+    "lv2": "node 9.2-Authentication-Lv.2-Bcrypt/index.js",
+    "sessions": "node 9.3-Sessions-and-Cookies/index.js",
+    "secrets": "node 9.6-Secrets-Project/index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "passport": "^0.7.0",
+    "passport-google-oauth2": "^0.2.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.13.0"
+  }
+}
