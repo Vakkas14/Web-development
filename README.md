@@ -23,9 +23,13 @@ Assignments, coding exercises, and projects from **The Complete Full-Stack Web D
   - `Drum-Kit/` — Section 18 Drum Kit (Web Audio API synthesis)
   - `Simon-Game/` — Boss Level Challenge 2 (HTML/CSS/JS + Web Audio API)
 
+### 2. Capstone Projects (`Capstone-Projects/`)
+- `Capstone-1-Online-Resume/` — HTML-only multi-page resume (`index.html`, `hobbies.html`, `contact.html`)
+- `Capstone-2-Personal-Site/` — Responsive HTML & CSS personal portfolio site
+
 ## Coming Next
 - **Backend** (Node.js, Express.js, EJS, APIs, Build Your Own API, PostgreSQL, Authentication & Security)
-- **Capstone Projects** (Online Resume, Personal Site, Blog Web App, Public API App, Book Notes)
+- **Capstone Projects** (Blog Web App, Public API App, Book Notes)
 - **React.js** (Keeper App)
 
 ## Running Frontend Projects
