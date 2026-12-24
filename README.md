@@ -26,10 +26,12 @@ Assignments, coding exercises, and projects from **The Complete Full-Stack Web D
 ### 2. Capstone Projects (`Capstone-Projects/`)
 - `Capstone-1-Online-Resume/` — HTML-only multi-page resume (`index.html`, `hobbies.html`, `contact.html`)
 - `Capstone-2-Personal-Site/` — Responsive HTML & CSS personal portfolio site
+- `Capstone-3-Blog-Web-App/` — Node.js, Express & EJS in-memory CRUD blog app
+- `Capstone-4-Public-API-App/` — Express, Axios & EJS live JokeAPI Explorer
+- `Capstone-5-Book-Notes/` — Full-stack Book Notes tracker (Express, EJS, PostgreSQL, Open Library Covers API)
 
 ## Coming Next
 - **Backend** (Node.js, Express.js, EJS, APIs, Build Your Own API, PostgreSQL, Authentication & Security)
-- **Capstone Projects** (Blog Web App, Public API App, Book Notes)
 - **React.js** (Keeper App)
 
 ## Running Frontend Projects
