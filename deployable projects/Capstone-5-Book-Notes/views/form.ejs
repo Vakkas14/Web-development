@@ -1,0 +1,84 @@
+<%- include("partials/header.ejs") %>
+
+<div class="breadcrumb">
+  <a href="/">&larr; Back to My Shelf</a>
+</div>
+
+<section class="card form-card">
+  <h1><%= heading %></h1>
+  <p class="muted">Enter details manually or search Open Library below to auto-fill title, author, and ISBN.</p>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert">
+      <span><%= error %></span>
+    </div>
+  <% } %>
+
+  <% if (showLookup) { %>
+    <div class="lookup-box">
+      <label for="lookup-input">Quick Search (Open Library API)</label>
+      <div class="lookup-row">
+        <input id="lookup-input" type="search" placeholder="Type a book title (e.g. Pragmatic Programmer)">
+        <button id="lookup-btn" type="button" class="btn btn-outline">Search</button>
+      </div>
+      <div id="lookup-results" class="lookup-results" aria-live="polite"></div>
+    </div>
+  <% } %>
+
+  <form action="<%= formAction %>" method="POST" class="book-form">
+    <div class="field">
+      <label for="title">Title <span class="req">*</span></label>
+      <input id="title" name="title" type="text" required maxlength="200" value="<%= book.title || '' %>" placeholder="Book title">
+    </div>
+
+    <div class="field">
+      <label for="author">Author <span class="req">*</span></label>
+      <input id="author" name="author" type="text" required maxlength="150" value="<%= book.author || '' %>" placeholder="Author name">
+    </div>
+
+    <div class="field">
+      <label for="isbn">ISBN <span class="muted">(optional — auto-fetched if blank)</span></label>
+      <input id="isbn" name="isbn" type="text" maxlength="32" value="<%= book.isbn || '' %>" placeholder="e.g. 9780735211292">
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <% categories.forEach((cat) => { %>
+          <option value="<%= cat %>" <%= (book.category || "Programming") === cat ? "selected" : "" %>><%= cat %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="status">Reading Status</label>
+      <select id="status" name="status">
+        <% statuses.forEach((st) => { %>
+          <option value="<%= st %>" <%= (book.status || "Completed") === st ? "selected" : "" %>><%= st %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="rating">Rating (1–10)</label>
+      <input id="rating" name="rating" type="number" min="1" max="10" step="1" value="<%= book.rating ?? '' %>" placeholder="Optional">
+    </div>
+
+    <div class="field">
+      <label for="date_read">Date Read</label>
+      <input id="date_read" name="date_read" type="date" value="<%= book.dateReadFormatted || '' %>">
+    </div>
+
+    <div class="field field-full">
+      <label for="notes">Key Takeaways &amp; Notes</label>
+      <textarea id="notes" name="notes" rows="6" placeholder="Write your summary, favorite quotes, and lessons learned..."><%= book.notes || '' %></textarea>
+    </div>
+
+    <div class="form-actions field-full">
+      <button type="submit" class="btn btn-primary"><%= submitLabel %></button>
+      <a href="<%= book.id ? '/books/' + book.id : '/' %>" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer.ejs") %>

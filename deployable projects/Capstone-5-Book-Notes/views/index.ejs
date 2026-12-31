@@ -1,75 +1,143 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Notes — Capstone 5</title>
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <main class="container">
-    <header class="top">
-      <h1>Book Notes</h1>
-      <p>Track books read, notes, ratings, and covers via Open Library API + PostgreSQL.</p>
-      <nav class="sort-bar">
-        <span>Sort by:</span>
-        <a class="<%= sortKey === 'recency' ? 'active' : '' %>" href="/?sort=recency">Recency</a>
-        <a class="<%= sortKey === 'rating' ? 'active' : '' %>" href="/?sort=rating">Rating</a>
-        <a class="<%= sortKey === 'title' ? 'active' : '' %>" href="/?sort=title">Title</a>
-      </nav>
-    </header>
+<%- include("partials/header.ejs") %>
 
-    <% if (error) { %>
-      <div class="alert"><%= error %></div>
+<section class="hero">
+  <div>
+    <h1>Your Personal Reading &amp; Learning Shelf</h1>
+    <p class="muted">Capture notes, ratings, and takeaways from every book you read &mdash; powered by MongoDB &amp; Open Library.</p>
+  </div>
+  <a class="btn btn-primary" href="/books/new">+ Add New Book</a>
+</section>
+
+<% if (flash) { %>
+  <div class="alert alert-<%= flash.type %>" data-auto-dismiss role="status">
+    <span><%= flash.text %></span>
+    <button type="button" class="alert-close" aria-label="Dismiss">&times;</button>
+  </div>
+<% } %>
+
+<% if (dbError) { %>
+  <div class="alert alert-error" role="alert">
+    <span><%= dbError %></span>
+  </div>
+<% } %>
+
+<section class="stats-grid" aria-label="Reading statistics">
+  <div class="stat-card">
+    <span class="stat-label">Total Books</span>
+    <strong class="stat-value"><%= stats.total %></strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Completed</span>
+    <strong class="stat-value accent-green"><%= stats.completed %></strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Reading</span>
+    <strong class="stat-value accent-blue"><%= stats.reading %></strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Wishlist</span>
+    <strong class="stat-value accent-amber"><%= stats.wishlist %></strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Avg Rating</span>
+    <strong class="stat-value"><%= stats.avg_rating ? stats.avg_rating + "/10" : "—" %></strong>
+  </div>
+</section>
+
+<section class="card toolbar-card">
+  <form action="/" method="GET" class="toolbar">
+    <input
+      type="search"
+      name="q"
+      value="<%= filters.search %>"
+      placeholder="Search title, author, or notes..."
+      aria-label="Search books"
+    >
+    <select name="status" aria-label="Filter by status">
+      <option value="">All Statuses</option>
+      <% statuses.forEach((st) => { %>
+        <option value="<%= st %>" <%= filters.statusFilter === st ? "selected" : "" %>><%= st %></option>
+      <% }) %>
+    </select>
+    <select name="category" aria-label="Filter by category">
+      <option value="">All Categories</option>
+      <% categories.forEach((cat) => { %>
+        <option value="<%= cat %>" <%= filters.categoryFilter === cat ? "selected" : "" %>><%= cat %></option>
+      <% }) %>
+    </select>
+    <select name="sort" aria-label="Sort books">
+      <option value="recency" <%= filters.sortKey === "recency" ? "selected" : "" %>>Sort: Recently Read</option>
+      <option value="rating" <%= filters.sortKey === "rating" ? "selected" : "" %>>Sort: Highest Rated</option>
+      <option value="title" <%= filters.sortKey === "title" ? "selected" : "" %>>Sort: Title (A–Z)</option>
+      <option value="newest" <%= filters.sortKey === "newest" ? "selected" : "" %>>Sort: Recently Added</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Apply</button>
+    <% if (filters.search || filters.statusFilter || filters.categoryFilter || filters.sortKey !== "recency") { %>
+      <a class="btn btn-outline" href="/">Reset</a>
     <% } %>
+  </form>
+</section>
 
-    <section class="card">
-      <h2>Add a Book</h2>
-      <form action="/books" method="POST" class="book-form">
-        <input name="title" placeholder="Book title" required>
-        <input name="author" placeholder="Author" required>
-        <input name="isbn" placeholder="ISBN (optional — auto-fetched if blank)">
-        <input name="rating" type="number" min="1" max="10" placeholder="Rating (1-10)">
-        <input name="date_read" type="date">
-        <textarea name="notes" rows="3" placeholder="Your key takeaways &amp; notes..."></textarea>
-        <button type="submit">Add Book</button>
-      </form>
-    </section>
-
-    <section class="book-list">
-      <% books.forEach((book) => { %>
-        <article class="card book-item">
+<% if (books.length === 0) { %>
+  <section class="card empty-state">
+    <h2>No books found</h2>
+    <p class="muted">
+      <% if (filters.search || filters.statusFilter || filters.categoryFilter) { %>
+        Try clearing your search or filters to see your full shelf.
+      <% } else { %>
+        Start building your shelf by adding your first book and key takeaways.
+      <% } %>
+    </p>
+    <a class="btn btn-primary" href="/books/new">+ Add Your First Book</a>
+  </section>
+<% } else { %>
+  <section class="book-grid">
+    <% books.forEach((book) => { %>
+      <article class="card book-card">
+        <a class="cover-wrap" href="/books/<%= book.id %>">
           <% if (book.coverUrl) { %>
-            <img src="<%= book.coverUrl %>" alt="Cover for <%= book.title %>">
+            <img
+              src="<%= book.coverUrl %>"
+              alt="Cover for <%= book.title %>"
+              loading="lazy"
+              class="book-cover"
+              data-fallback-title="<%= book.title %>"
+            >
           <% } else { %>
-            <div class="cover-placeholder">No Cover</div>
+            <div class="cover-fallback">
+              <span><%= book.title.slice(0, 28) %></span>
+            </div>
           <% } %>
-          <div class="book-body">
-            <h3><%= book.title %> <span class="author">by <%= book.author %></span></h3>
-            <p class="meta">
-              Rating: <strong><%= book.rating ?? "N/A" %>/10</strong>
-              <% if (book.date_read) { %> &bull; Read: <%= new Date(book.date_read).toISOString().slice(0, 10) %><% } %>
-            </p>
-            <p class="notes"><%= book.notes %></p>
-            <details>
-              <summary>Edit Book</summary>
-              <form action="/books/<%= book.id %>/edit" method="POST" class="book-form compact">
-                <input name="title" value="<%= book.title %>" required>
-                <input name="author" value="<%= book.author %>" required>
-                <input name="isbn" value="<%= book.isbn || '' %>" placeholder="ISBN">
-                <input name="rating" type="number" min="1" max="10" value="<%= book.rating || '' %>">
-                <input name="date_read" type="date" value="<%= book.date_read ? new Date(book.date_read).toISOString().slice(0, 10) : '' %>">
-                <textarea name="notes" rows="2"><%= book.notes || '' %></textarea>
-                <button type="submit">Save Changes</button>
-              </form>
-            </details>
-            <form action="/books/<%= book.id %>/delete" method="POST" class="delete-form">
-              <button class="btn-danger" type="submit">Delete</button>
+        </a>
+        <div class="book-info">
+          <div class="badge-row">
+            <span class="badge status-<%= book.status.toLowerCase() %>"><%= book.status %></span>
+            <span class="badge badge-neutral"><%= book.category %></span>
+          </div>
+          <h2><a href="/books/<%= book.id %>"><%= book.title %></a></h2>
+          <p class="author">by <%= book.author %></p>
+          <p class="meta">
+            <span class="rating-pill">&#9733; <%= book.rating ? book.rating + "/10" : "Unrated" %></span>
+            <% if (book.dateReadFormatted) { %>
+              <span>&bull; <%= book.dateReadFormatted %></span>
+            <% } %>
+          </p>
+          <% if (book.notes) { %>
+            <p class="notes-preview"><%= book.notes.length > 135 ? book.notes.slice(0, 135) + "..." : book.notes %></p>
+          <% } else { %>
+            <p class="notes-preview muted">No notes added yet.</p>
+          <% } %>
+          <div class="card-actions">
+            <a class="btn btn-outline btn-sm" href="/books/<%= book.id %>">Read Notes</a>
+            <a class="btn btn-outline btn-sm" href="/books/<%= book.id %>/edit">Edit</a>
+            <form action="/books/<%= book.id %>/delete" method="POST" class="inline-form" data-confirm="Delete &quot;<%= book.title %>&quot; from your shelf?">
+              <button class="btn btn-danger btn-sm" type="submit">Delete</button>
             </form>
           </div>
-        </article>
-      <% }) %>
-    </section>
-  </main>
-</body>
-</html>
+        </div>
+      </article>
+    <% }) %>
+  </section>
+<% } %>
+
+<%- include("partials/footer.ejs") %>

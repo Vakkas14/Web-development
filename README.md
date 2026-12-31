@@ -28,7 +28,9 @@ Assignments, coding exercises, and projects from **The Complete Full-Stack Web D
 - `Capstone-2-Personal-Site/` — Responsive HTML & CSS personal portfolio site
 - `Capstone-3-Blog-Web-App/` — Node.js, Express & EJS in-memory CRUD blog app
 - `Capstone-4-Public-API-App/` — Express, Axios & EJS live JokeAPI Explorer
-- `Capstone-5-Book-Notes/` — Full-stack Book Notes tracker (Express, EJS, PostgreSQL, Open Library Covers API)
+
+### 3. Deployable Projects (`deployable projects/`)
+- `Capstone-5-Book-Notes/` (**DevShelf**) — Full-stack Book & Learning Notes Tracker (Node.js, Express, EJS, MongoDB/Mongoose, Open Library API)
 
 ## Coming Next
 - **Backend** (Node.js, Express.js, EJS, APIs, Build Your Own API, PostgreSQL, Authentication & Security)

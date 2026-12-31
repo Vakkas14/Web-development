@@ -1,18 +1,23 @@
 {
-  "name": "capstone-5-book-notes",
-  "version": "1.0.0",
+  "name": "devshelf",
+  "version": "2.1.0",
   "type": "module",
-  "description": "Capstone Project 5 - Book Notes tracker using Express, EJS, PostgreSQL (pg), and Open Library Covers API.",
+  "description": "DevShelf — Full-stack Book & Learning Notes Tracker built with Node.js, Express, EJS, MongoDB (Mongoose), and Open Library API.",
   "main": "index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "node --watch index.js",
+    "seed": "node seed.js",
+    "check": "node --check index.js && node --check seed.js && node --check models/Book.js && node --check public/app.js"
   },
   "dependencies": {
     "axios": "^1.7.7",
     "dotenv": "^16.4.5",
     "ejs": "^3.1.10",
     "express": "^4.19.2",
-    "pg": "^8.13.0"
+    "mongoose": "^8.8.4"
   }
 }

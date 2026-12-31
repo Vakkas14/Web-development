@@ -1,0 +1,68 @@
+<%- include("partials/header.ejs") %>
+
+<div class="breadcrumb">
+  <a href="/">&larr; Back to My Shelf</a>
+</div>
+
+<% if (flash) { %>
+  <div class="alert alert-<%= flash.type %>" data-auto-dismiss role="status">
+    <span><%= flash.text %></span>
+    <button type="button" class="alert-close" aria-label="Dismiss">&times;</button>
+  </div>
+<% } %>
+
+<article class="card detail-card">
+  <div class="detail-cover">
+    <% if (book.coverUrl) { %>
+      <img
+        src="<%= book.coverUrl %>"
+        alt="Cover for <%= book.title %>"
+        class="book-cover-lg"
+        data-fallback-title="<%= book.title %>"
+      >
+    <% } else { %>
+      <div class="cover-fallback cover-fallback-lg">
+        <span><%= book.title %></span>
+      </div>
+    <% } %>
+  </div>
+  <div class="detail-body">
+    <div class="badge-row">
+      <span class="badge status-<%= book.status.toLowerCase() %>"><%= book.status %></span>
+      <span class="badge badge-neutral"><%= book.category %></span>
+      <span class="rating-pill">&#9733; <%= book.rating ? book.rating + "/10" : "Unrated" %></span>
+    </div>
+    <h1><%= book.title %></h1>
+    <p class="detail-author">by <%= book.author %></p>
+
+    <dl class="detail-meta">
+      <% if (book.dateReadFormatted) { %>
+        <div>
+          <dt>Date Read</dt>
+          <dd><%= book.dateReadFormatted %></dd>
+        </div>
+      <% } %>
+      <% if (book.isbn) { %>
+        <div>
+          <dt>ISBN</dt>
+          <dd><%= book.isbn %></dd>
+        </div>
+      <% } %>
+    </dl>
+
+    <section class="notes-section">
+      <h2>Key Takeaways &amp; Notes</h2>
+      <p class="notes-full"><%= book.notes || "No notes recorded yet. Click Edit to add your thoughts." %></p>
+    </section>
+
+    <div class="card-actions">
+      <a class="btn btn-primary" href="/books/<%= book.id %>/edit">Edit Book</a>
+      <form action="/books/<%= book.id %>/delete" method="POST" class="inline-form" data-confirm="Delete &quot;<%= book.title %>&quot; permanently?">
+        <button class="btn btn-danger" type="submit">Delete Book</button>
+      </form>
+      <a class="btn btn-outline" href="/">Back to Shelf</a>
+    </div>
+  </div>
+</article>
+
+<%- include("partials/footer.ejs") %>
