@@ -32,8 +32,12 @@ Assignments, coding exercises, and projects from **The Complete Full-Stack Web D
 ### 3. Deployable Projects (`deployable projects/`)
 - `Capstone-5-Book-Notes/` (**DevShelf**) — Full-stack Book & Learning Notes Tracker (Node.js, Express, EJS, MongoDB/Mongoose, Open Library API)
 
+### 4. Backend (`Backend/`)
+- `Node-js/` (`2.1 Using Node`, `2.2 Native Modules`, `2.3 NPM`, `2.4 QR Code Project`)
+
 ## Coming Next
-- **Backend** (Node.js, Express.js, EJS, APIs, Build Your Own API, PostgreSQL, Authentication & Security)
+- **Backend** (Express.js, EJS, APIs, Build Your Own API, PostgreSQL, Authentication & Security)
+- **Deployable Projects** (QuickKeep — full MERN)
 - **React.js** (Keeper App)
 
 ## Running Frontend Projects
